@@ -30,6 +30,10 @@ app.use(
 
 app.use(express.static(path.join(__dirname, "public")))
 
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" })
+})
+
 app.use("/api/v1", indexRouter)
 
 app.use((req, res, next) => {
